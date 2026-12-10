@@ -1,0 +1,38 @@
+{
+  "name": "Taman Ajaib vs Monster Sampah",
+  "short_name": "Taman Ajaib",
+  "description": "Game pertahanan taman: tanam tanaman ajaib, usir monster sampah!",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "lang": "id",
+  "dir": "ltr",
+  "theme_color": "#1c1030",
+  "background_color": "#07040c",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
