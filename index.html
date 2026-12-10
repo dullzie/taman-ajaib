@@ -106,7 +106,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
 .level-card.boss{ border-color:#e63946; }
 .level-card.locked{ opacity:.55; cursor:not-allowed; }
 .campaign-note{ font-size:11.5px; font-weight:700; color:#d9c6ff; line-height:1.25; }
-.map-wrap{ position:relative; width:916px; }
+.map-wrap{ position:relative; width:916px; border:2px solid rgba(255,255,255,.25); border-radius:14px; box-shadow:inset 0 0 44px rgba(0,0,0,.35); }
 #journeySvg{ position:absolute; left:0; top:0; width:916px; height:166px; z-index:0; pointer-events:none; }
 .level-grid{ position:relative; z-index:1; }
 .raka-marker{ position:absolute; width:38px; height:auto; z-index:2; pointer-events:none; transform:translate(-50%,-92%); filter:drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
@@ -134,6 +134,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
 .bonus-chip svg{ width:17px; height:17px; }
 #btnUpgrade{ border-radius:99px; border:2px solid #b97e00; background:linear-gradient(180deg,#ffd60a,#ffb703); color:#5b3a00; font-weight:800; font-size:12.5px; padding:5px 13px; white-space:nowrap; }
 #btnUpgrade.locked{ background:rgba(255,255,255,.12); color:#efe8fa; border-color:rgba(255,255,255,.45); }
+#btnShop{ border-radius:99px; border:2px solid #7b2ff7; background:linear-gradient(180deg,#b388ff,#7b2ff7); color:#fff; font-weight:800; font-size:12.5px; padding:5px 13px; white-space:nowrap; cursor:pointer; }
+.dia-chip{ background:#ede7ff; color:#4a148c; border-color:#7b2ff7; }
 /* Lencana tingkat upgrade di sudut kartu tanaman HUD */
 .card .upg{ position:absolute; top:2px; right:2px; z-index:3; background:#ffb703; color:#5b3a00; border:1.5px solid #b97e00; border-radius:99px; font-size:9px; font-weight:800; line-height:1; padding:2px 5px; display:none; }
 /* ===== Adegan percakapan orang tua ===== */
@@ -153,6 +155,22 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
 .upg-balance{ font-size:15px; font-weight:800; color:#ffe9a8; }
 .upg-balance b{ color:#ffd60a; font-size:18px; }
 #upgList{ display:grid; grid-template-columns:1fr 1fr; gap:6px; width:916px; }
+#shopScreen{ gap:6px; padding:12px 22px; overflow-y:auto; }
+.daily-bar{ display:flex; align-items:center; gap:10px; width:916px; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,214,10,.5); border-radius:12px; padding:5px 12px; font-weight:700; font-size:13.5px; color:#ffe9a8; }
+.daily-bar span{ flex:1; text-align:left; }
+#btnDaily{ border-radius:99px; border:2px solid #b97e00; background:linear-gradient(180deg,#ffd60a,#ffb703); color:#5b3a00; font-weight:800; font-size:12.5px; padding:5px 13px; white-space:nowrap; cursor:pointer; }
+#btnDaily:disabled{ background:rgba(87,204,94,.3); color:#b9f2c0; border-color:#9be15d; cursor:default; }
+.event-bar{ width:916px; background:linear-gradient(90deg, rgba(77,195,255,.25), rgba(123,47,247,.25)); border:1.5px solid #4dc3ff; border-radius:12px; padding:5px 12px; font-weight:700; font-size:13px; color:#dff3ff; text-align:left; }
+.invite-box{ width:916px; text-align:left; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.25); border-radius:12px; padding:8px 12px; display:flex; flex-direction:column; gap:5px; }
+.invite-box p{ font-size:13px; font-weight:600; color:#efe8fa; line-height:1.35; }
+.invite-box .upg-next{ font-size:11px; font-weight:600; color:rgba(239,232,250,.78); }
+#thanksInput{ flex:1; border-radius:99px; border:2px solid #4dc3ff; background:rgba(255,255,255,.1); color:#fff; font-weight:700; font-size:13px; padding:7px 14px; text-transform:uppercase; }
+#shopScreen h2{ font-size:24px; }
+.shop-sub{ font-size:16px; font-weight:800; color:#ffe9a8; margin-top:2px; }
+#shopList,#topupList,#skinList,#starterBox{ display:grid; grid-template-columns:1fr 1fr; gap:6px; width:916px; }
+#starterBox .upg-card{ border-color:#ffd60a; background:rgba(255,214,10,.13); }
+.redeem-row{ display:flex; gap:8px; width:916px; }
+#redeemInput{ flex:1; border-radius:99px; border:2px solid #7b2ff7; background:rgba(255,255,255,.1); color:#fff; font-weight:700; font-size:14px; padding:8px 16px; text-transform:uppercase; }
 .upg-card{ display:flex; gap:10px; align-items:center; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.25); border-radius:12px; padding:5px 10px; text-align:left; height:62px; overflow:hidden; }
 .upg-card img{ width:38px; height:38px; object-fit:contain; flex:none; }
 .upg-info{ flex:1; min-width:0; line-height:1.22; }
@@ -295,7 +313,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     </div>
     <div class="howto">
       <div><b>1. Kumpulkan Sinar</b>Sinar jatuh dari langit malam &amp; dari Bunga Surya — klik untuk mengambil.</div>
-      <div><b>2. Tanam penjaga</b>Klik kartu tanaman, lalu klik petak. Semua 10 tanaman terbuka sejak Level 1 di semua mode — syaratnya hanya Sinar yang cukup, dan harganya menyesuaikan mode. Bunga Jumbo memanen 3 matahari sekaligus!</div>
+      <div><b>2. Tanam penjaga</b>Klik kartu tanaman, lalu klik petak. 5 tanaman dasar terbuka sejak Level 1 — syaratnya hanya Sinar yang cukup, dan harganya menyesuaikan mode. 5 tanaman premium dibuka pakai Diamond di Toko 💎 pada peta (Diamond didapat dari menyelesaikan level atau top up kode Lynk.id). Bunga Jumbo memanen 3 matahari sekaligus!</div>
       <div><b>3. Tiga bagian</b>Tiap level dibagi 3 bagian berbendera: awal sepi, tengah ramai, akhir serbuan besar!</div>
       <div><b>4. Jaga garis kiri</b>Penyapu Terbang menyapu satu jalur sekali saja. Monster menembus jalur kosong = gagal.</div>
     </div>
@@ -308,6 +326,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       <p class="diff-label" id="babLabel">Peta Perjalanan Raka — ketuk level untuk bermain:</p>
       <div class="map-tools">
         <span class="bonus-chip" title="Bonus Matahari — mata uang upgrade tanaman, didapat dari kemenangan level"><svg viewBox="0 0 24 24" fill="#ffb703" stroke="#e08900" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5.2" fill="#ffd60a"/><g stroke-linecap="round"><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></g></svg><span id="bonusSunVal">0</span></span>
+        <span class="bonus-chip dia-chip" title="Diamond — mata uang premium: didapat dari menyelesaikan level, atau top up pakai kode resmi dari Lynk.id">💎 <b id="diamondVal">0</b></span>
+        <button type="button" id="btnShop">💎 Toko &amp; Top Up</button>
         <button type="button" id="btnUpgrade" class="locked">🔒 Upgrade · Terbuka mulai Level 5</button>
       </div>
       <div class="pager">
@@ -316,6 +336,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         <button type="button" id="btnPageNext" aria-label="Halaman berikutnya">›</button>
       </div>
     </div>
+    <div class="daily-bar"><span id="dailyText">🗓️ Tantangan Harian: …</span><button type="button" id="btnDaily">Main Tantangan ▶</button></div>
+    <div class="event-bar" id="eventBar" style="display:none"></div>
     <div class="map-wrap">
       <svg id="journeySvg" viewBox="0 0 916 166" aria-hidden="true"></svg>
       <div class="level-grid" id="levelGrid" role="group" aria-label="Peta level"></div>
@@ -369,6 +391,38 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     <div id="upgList"></div>
     <p class="upg-note" id="upgNote"></p>
     <button class="big-btn" id="btnUpgClose" type="button">Kembali ke Peta</button>
+  </div>
+
+  <div class="overlay hidden" id="shopScreen">
+    <h2>💎 Toko Diamond</h2>
+    <p class="upg-balance">Saldo Diamond: 💎 <b id="shopDiaVal">0</b> — buka tanaman premium untuk daerah yang makin seram!</p>
+    <div id="shopList"></div>
+    <p class="shop-sub">Top Up Diamond — kode resmi dari toko Lynk.id kami</p>
+    <div id="topupList"></div>
+    <div class="redeem-row">
+      <input id="redeemInput" type="text" placeholder="Masukkan kode top-up (TA50-XXXX-XXXX-XXXX)" autocomplete="off" spellcheck="false" />
+      <button type="button" class="upg-buy" id="btnRedeem">Tukarkan Kode</button>
+    </div>
+    <p class="shop-sub">🎁 Paket Pemula — khusus pemain baru (sekali per pemain)</p>
+    <div id="starterBox"></div>
+    <p class="shop-sub">✨ Skin Tanaman Edisi Khusus — kosmetik, tidak mengubah kekuatan</p>
+    <div id="skinList"></div>
+    <p class="shop-sub">👥 Ajak Teman — sama-sama dapat Diamond</p>
+    <div class="invite-box">
+      <p>Kode ajakanmu: <b id="myInviteCode">…</b> · Tautan: <b id="myInviteLink">…</b></p>
+      <div class="redeem-row">
+        <button type="button" class="upg-buy" id="btnCopyInvite">📋 Salin Tautan</button>
+        <button type="button" class="upg-buy" id="btnWaInvite">💬 Bagikan via WhatsApp</button>
+      </div>
+      <p class="upg-next">Teman yang datang lewat tautanmu langsung dapat +15 💎 (sekali per perangkat). Setelah tiba, di panel ini game temanmu menampilkan <b>Kode Terima Kasih</b> — minta kode itu dan tukarkan di sini: kamu dapat +10 💎 per teman baru (maks 30 teman).</p>
+      <p class="upg-next" id="thanksInfo"></p>
+      <div class="redeem-row">
+        <input id="thanksInput" type="text" placeholder="Kode terima kasih teman (AJAK-XXXXXXXX-XXXXX)" autocomplete="off" spellcheck="false" />
+        <button type="button" class="upg-buy" id="btnThanks">Klaim +10 💎</button>
+      </div>
+    </div>
+    <p class="upg-note" id="shopMsg"></p>
+    <button class="big-btn" id="btnShopClose" type="button">Kembali ke Peta</button>
   </div>
 
   <div id="ceremony" aria-hidden="true">
@@ -539,34 +593,34 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
        detune (kelebaran fals), vol, windVol/droneVol/droneDetune/droneLfo (angin & drone),
        pulseMul/pulseVol (denyut), bell (peluang nada diganti lonceng), fx (ticks/bubbles). */
     var LOCATIONS = [
-      { nama:"Taman Tengah Malam", sky:["#0b1026","#1c2b1a"], ground:["#22401c","#1a3315"], moon:"#f5f0d8", decor:"tree",    fog:0.07,
+      { nama:"Taman Tengah Malam", sky:["#0b1026","#1c2b1a"], ground:["#2e5523","#21401a"], moon:"#f5f0d8", decor:"tree",    fog:0.07,
         music:{ root:110.00, step:0.30, wave:"triangle", instrument:"box", pattern:[7,5,4,5,3,4,2,1,0], noteGap:[0.55,0.90], phraseLen:[6,10], phraseGap:[6,14], register:8, detune:18, vol:1.00, windVol:0.050, droneVol:0.040, droneDetune:6, pulseMul:1.00, pulseVol:1.00 },
         rule:{ id:"none",    short:"Alur standar",            teks:"Tidak ada aturan khusus — taman standar di bawah bulan." } },
-      { nama:"Kuburan Senja",      sky:["#2a1030","#3d1a24"], ground:["#26331f","#1d2818"], moon:"#ffb37a", decor:"tomb",    fog:0.08,
+      { nama:"Kuburan Senja",      sky:["#2a1030","#3d1a24"], ground:["#41303a","#31242d"], moon:"#ffb37a", decor:"tomb",    fog:0.08,
         music:{ root:98.00,  step:0.34, wave:"sine", instrument:"box-bell", pattern:[4,3,2,3,1,0], noteGap:[0.80,1.30], phraseLen:[4,7], phraseGap:[7,13], register:4, detune:14, vol:0.95, bell:0.35, windVol:0.045, droneVol:0.045, droneDetune:8, pulseMul:1.05, pulseVol:0.90 },
         rule:{ id:"sunSlow", short:"Sinar langit jarang",     teks:"Sinar dari langit jatuh lebih jarang — Bunga Surya tetap normal." } },
-      { nama:"Hutan Berkabut",     sky:["#0a1410","#12241c"], ground:["#1d3320","#16281a"], moon:"#dfe8d8", decor:"pine",    fog:0.17,
+      { nama:"Hutan Berkabut",     sky:["#0a1410","#12241c"], ground:["#17402f","#0f2f22"], moon:"#dfe8d8", decor:"pine",    fog:0.17,
         music:{ root:87.31,  step:0.27, wave:"triangle", instrument:"wood", pattern:[2,4,3,4,5,4], noteGap:[0.34,0.44], phraseLen:[4,6], phraseGap:[3.5,7], register:6, detune:6, vol:0.90, windVol:0.095, droneVol:0.030, droneDetune:6, pulseMul:1.00, pulseVol:0.85 },
         rule:{ id:"close",   short:"Monster muncul dekat",    teks:"Monster muncul dari kabut, lebih dekat ke taman." } },
-      { nama:"Rawa Beracun",       sky:["#0d1a08","#1e2f0d"], ground:["#2a3d16","#223310"], moon:"#cfe86a", decor:"swamp",   fog:0.13,
+      { nama:"Rawa Beracun",       sky:["#0d1a08","#1e2f0d"], ground:["#47550f","#37430b"], moon:"#cfe86a", decor:"swamp",   fog:0.13,
         music:{ root:82.41,  step:0.36, wave:"sine", instrument:"swamp", pattern:[1,0,2,0,1], noteGap:[1.10,1.70], phraseLen:[3,5], phraseGap:[8,15], register:2, detune:38, vol:1.00, fx:"bubbles", windVol:0.055, droneVol:0.050, droneDetune:14, pulseMul:1.15, pulseVol:0.90 },
         rule:{ id:"fast",    short:"Monster +10% cepat",      teks:"Monster merayap 10% lebih cepat di rawa ini." } },
-      { nama:"Kota Mati",          sky:["#0c0d18","#191a26"], ground:["#2b2b26","#22221e"], moon:"#e8e4d0", decor:"city",    fog:0.08,
+      { nama:"Kota Mati",          sky:["#0c0d18","#191a26"], ground:["#3a3a44","#2b2b33"], moon:"#e8e4d0", decor:"city",    fog:0.08,
         music:{ root:103.83, step:0.29, wave:"sawtooth", instrument:"metal", pattern:[5,2], noteGap:[1.00,1.00], phraseLen:[1,1], phraseGap:[9,16], register:5, detune:4, vol:0.80, windVol:0.035, droneVol:0.022, droneDetune:5, pulseMul:1.10, pulseVol:0.70 },
         rule:{ id:"rich",    short:"Sinar bernilai 30",       teks:"Sinar di kota mati bernilai 30 per keping." } },
-      { nama:"Pantai Badai Malam", sky:["#08131f","#10283d"], ground:["#233524","#1b2a1c"], moon:"#eaf4ff", decor:"beach",   fog:0.10,
+      { nama:"Pantai Badai Malam", sky:["#08131f","#10283d"], ground:["#57492c","#453a22"], moon:"#eaf4ff", decor:"beach",   fog:0.10,
         music:{ root:92.50,  step:0.25, wave:"triangle", instrument:"box-far", pattern:[6,5,3,4,2,0], noteGap:[0.70,1.10], phraseLen:[3,6], phraseGap:[10,18], register:8, detune:20, vol:0.50, windVol:0.160, windRate:0.16, windDepth:420, droneVol:0.050, droneDetune:9, droneLfo:0.09, droneLfoDepth:0.020, pulseMul:1.00, pulseVol:0.90 },
         rule:{ id:"surge",   short:"Serbuan mini acak",       teks:"Badai kadang mengirim serbuan mini tanpa peringatan!" } },
-      { nama:"Gurun Tulang",       sky:["#1c0f14","#33200f"], ground:["#4a3a20","#3d2f1a"], moon:"#ffe9b0", decor:"bone",    fog:0.05,
+      { nama:"Gurun Tulang",       sky:["#1c0f14","#33200f"], ground:["#6b532e","#54401f"], moon:"#ffe9b0", decor:"bone",    fog:0.05,
         music:{ root:77.78,  step:0.33, wave:"sine", instrument:"bone-box", pattern:[3,0], noteGap:[1.40,2.20], phraseLen:[1,2], phraseGap:[9,15], register:8, detune:12, vol:0.85, fx:"ticks", windVol:0.040, droneVol:0.030, droneDetune:6, pulseMul:1.05, pulseVol:0.80 },
         rule:{ id:"tough",   short:"Monster +10% HP",         teks:"Kulit monster mengeras diterpa panas gurun: HP +10%." } },
-      { nama:"Gunung Api Merah",   sky:["#1a0505","#330d06"], ground:["#33201a","#281812"], moon:"#ff9a3c", decor:"volcano", fog:0.07,
+      { nama:"Gunung Api Merah",   sky:["#1a0505","#330d06"], ground:["#40241c","#301a13"], moon:"#ff9a3c", decor:"volcano", fog:0.07,
         music:{ root:73.42,  step:0.31, wave:"sawtooth", instrument:"box-restless", pattern:[4,5,4,3,4,2,3,1], noteGap:[0.30,0.48], phraseLen:[7,11], phraseGap:[4,8], register:8, detune:24, vol:1.05, windVol:0.050, droneVol:0.080, droneDetune:24, droneLfo:0.13, droneLfoDepth:0.030, pulseMul:0.68, pulseVol:1.10 },
         rule:{ id:"boom",    short:"Ledakan +25% damage",     teks:"Ranjau & Cabai Meledak berdamage +25% di dekat lava." } },
-      { nama:"Istana Es Beku",     sky:["#0a1626","#14304a"], ground:["#274b57","#1e3a44"], moon:"#dff6ff", decor:"ice",     fog:0.09,
+      { nama:"Istana Es Beku",     sky:["#0a1626","#14304a"], ground:["#2f627a","#224a5c"], moon:"#dff6ff", decor:"ice",     fog:0.09,
         music:{ root:116.54, step:0.28, wave:"sine", instrument:"crystal", pattern:[7,6,5,4,3,2,1,0], noteGap:[0.90,1.40], phraseLen:[5,8], phraseGap:[8,14], register:16, detune:3, vol:0.55, windVol:0.028, droneVol:0.014, droneDetune:4, pulseMul:1.20, pulseVol:0.50 },
         rule:{ id:"slow",    short:"Monster −10% cepat",      teks:"Dingin membekukan langkah monster: 10% lebih lambat." } },
-      { nama:"Alam Arwah",         sky:["#12081f","#22103a"], ground:["#2a2140","#211a33"], moon:"#b8ffd0", decor:"ghost",   fog:0.14,
+      { nama:"Alam Arwah",         sky:["#12081f","#22103a"], ground:["#3d2c5c","#2d2145"], moon:"#b8ffd0", decor:"ghost",   fog:0.14,
         music:{ root:65.41,  step:0.38, wave:"triangle", instrument:"choir", pattern:[0,2,4], noteGap:[2.60,3.40], phraseLen:[3,3], phraseGap:[5,10], register:4, detune:2, vol:0.80, windVol:0.024, droneVol:0.018, droneDetune:5, pulseMul:3.50, pulseVol:0.22 },
         rule:{ id:"extra",   short:"+1 monster tiap gelombang", teks:"Arwah penasaran ikut menyerbu: +1 monster tiap gelombang." } }
     ];
@@ -730,7 +784,41 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     }
     /* ================= PROGRES TERSIMPAN (localStorage, 100 level) ================= */
     var SAVE_KEY = "taman-ajaib-progress-v2";
-    var progress = { unlocked:1, stars:{}, difficulty:"MEDIUM", sound:true, babSeen:{}, bonusSun:0, upgrades:{}, talkSeen:{} };
+    /* ================= DIAMOND & TANAMAN PREMIUM (v1.12) =================
+       Diamond = mata uang premium. Didapat dari menyelesaikan level (pertama
+       selesai: 5 + 2 per bintang; main ulang: 2 per bintang BARU) atau top up
+       kode resmi Lynk.id. Yang tertanam di sini hanya HASH kode (FNV-1a ganda),
+       bukan teks kodenya; kode yang sudah ditukar dicatat hash-nya di progres. */
+    var PREMIUM = { "cabai-meledak":30, "cabai-es":45, "ganda":55, "meriam":65, "multi":80 };
+    var DIA_CODES = {"00849f22bbd74e28":300,"00cc894124feee59":50,"02797acae40cd0b2":50,"05c4f8e8ad1ba382":300,"066a6c5fc3253c87":50,"085fe80e22853630":120,"1027f113de15c5e3":300,"11b5f6f65bd97ce2":50,"12fa7ec168856835":50,"13598a51c22c0565":120,"174da4788a3557e4":50,"185f0ee9f673c3e1":300,"23bafbd55d805a55":300,"2661e6cac05239e0":300,"273523d7ab69010f":120,"298e22a23ae21bc4":120,"2a6ab3f1242c2f29":300,"2c393f135b41be1b":120,"2cbcddaf047ebfcf":120,"30b14b9508470bb5":300,"31c2db6f7ee8f027":120,"3ee707378179d237":120,"411c5ab119462e01":300,"43b56dca8a4717c0":300,"43c2c56c038afb8a":120,"4ccee445185109ed":50,"57295ddfacd2cff7":300,"57ee4ae93ad2e889":120,"5da1ea9d502d5bc9":50,"6177631bb052c6d3":300,"656600cc0b9fed12":120,"6a450703c098bf63":120,"6e3692e1fc42571d":120,"6fcc98d5575a02f5":50,"710a133a611ea7ca":50,"718e18e061b29628":50,"7506cc17cc68e327":50,"7cd7220c5db65822":120,"81e9fe839f43a7a3":50,"83f5e75226ab0954":120,"8466d83b50d24a3b":50,"854288a20071f0c0":120,"88cfd1596555680d":120,"88feb9adc7d50669":300,"8c3e0262a933c504":300,"8d68123a8bd309a0":300,"8f9c2e289915998e":300,"8fdbd3b7a9c84b57":50,"956bf05bb9583df3":300,"a39ab6ee30ed25f0":120,"a5241de1733756d1":300,"ab2d4f62fe11d5c4":120,"abe5bc8e46729b02":50,"ad1af987f1e7a8b7":300,"add168f809e48382":120,"af1ec5cd3b4d722d":50,"b06f34c595db7a59":50,"b3e7be3409a91abe":300,"b40df86191cb1f55":50,"b6679c7dd61b39e1":50,"baac7a43e399ecdb":120,"baae982a20ac7d7a":50,"bfbef297c7318257":120,"c0c696da48fed95a":50,"c34b87f0bcb43e3a":300,"c5256e7a154530d6":50,"cebc0a92b83ff1c8":300,"cf56899f5c1bc21f":300,"d14335b6ffda8916":50,"d14d7888c695b78e":120,"d33cd9929c3829b4":120,"d532534c8d54a16a":300,"dadac375d840142d":300,"db635d1a84a0b3a4":300,"dbaca8eadb9722aa":50,"dcb874027ce51bd0":120,"e78e00eec4e79088":300,"e86b239cde8de652":300,"e9a02098c61ca7a8":50,"efb4bbf8414250c8":50,"f1c4f628550af108":50,"f1dd56863afb7c2e":50,"f3d853bd6aa11eb5":300,"f3de85b9eaa9b489":120,"f4fe21a2990eed58":300,"f5338f8c93412352":120,"f74c59c5a0f46471":50,"f8479e6d29e01ee9":50,"f9bef4e028eec5d2":120,"fce1418e9874d098":120,"feb654263ba21630":120};
+    function diaHash(s){
+      function f(str, seed){ var h = seed; for(var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
+      return f(s, 0x811c9dc5) + f(s.split("").reverse().join(""), 0x811c9dc5);
+    }
+    /* ================= FITUR NILAI JUAL (v1.12 ronde 2) =================
+       SKINS: skin tanaman edisi khusus — kosmetik murni (aura + ikon), TIDAK
+       mengubah statistik. EVENTS: kerangka event musiman berbatas waktu.
+       DIA_BUNDLES: Paket Pemula — bundel 3 tanaman premium + 25 Diamond,
+       sekali per pemain, kode PKM dari Lynk.id (produk TERSEMBUNYI, hanya
+       ditawarkan di dalam game). */
+    var SKINS = {
+      "emas":    { nama:"Skin Emas Berkilau",  ikon:"⭐", color:"#ffd60a", harga:60 },
+      "sakura":  { nama:"Skin Sakura",         ikon:"🌸", color:"#ff8fb3", harga:50 },
+      "bayangan":{ nama:"Skin Bayangan Ungu",  ikon:"🌙", color:"#9d6bff", harga:50 },
+      "hujan":   { nama:"Skin Hujan Berkilau", ikon:"💧", color:"#4dc3ff", harga:40, eventOnly:true }
+    };
+    function skinDef(){ return (progress.skinActive && SKINS[progress.skinActive]) ? SKINS[progress.skinActive] : null; }
+    var DIA_BUNDLES = {"013531dead7608f4":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"03688be0d0a0d74a":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"0706eae8926d260e":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"0f9b4f436b1ec033":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"18ebbce7e6023717":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"1c6b34b37e55dc33":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"1ecbc64a9a135920":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"2b86b46be5ec4733":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"3ebd34cecdf608a0":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"48e0ea985c92a2fa":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"4bfd22529583b880":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"4d34b6ed62cd0bdd":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"5562a617fe4b4367":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"55675d0556362115":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"5744a37a5715e68c":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"59a2840de522567d":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"5afe5976a93f2860":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"5b817ad988bece3d":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"6132e85dc9a0164d":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"6418a5b3a61abc6b":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"6884fd742ef5a17a":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"7f8fbf1acf6b11ac":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"850259b89481806a":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"a8df4c4ad913b91c":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"b6ec650f2dd15dc7":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"e5d638de18b14510":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"ea2752587f1ba63a":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"ee9052732064374b":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"fc4c9f0d9d47b2b5":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]},"fe4ff0f7bff82ad7":{"dia":25,"plants":["cabai-meledak","cabai-es","ganda"]}};
+    var EVENTS = [
+      { id:"hujan2026", nama:"Festival Hujan & Lentera Akhir Tahun", ikon:"🌧️",
+        from:new Date(2026, 11, 1, 0, 0, 0), to:new Date(2026, 11, 31, 23, 59, 59), untilText:"31 Des 2026",
+        desc:"Kaleng edisi hujan (☂, HP +50%) muncul di arena, semua kemenangan +2 💎, Skin Hujan Berkilau dijual di Toko selama event." }
+    ];
+    function activeEvent(){ var now = new Date(); for(var i = 0; i < EVENTS.length; i++){ if(now >= EVENTS[i].from && now <= EVENTS[i].to) return EVENTS[i]; } return null; }
+    function todayStr(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+    function dailyLevelToday(){ var d = Math.floor(Date.now() / 86400000); var cap = Math.max(1, Math.min(TOTAL_LEVELS, progress.unlocked)); return (d * 7) % cap + 1; }
+    function makeThanksCode(inviterId, friendId){ return "AJAK-" + friendId + "-" + diaHash("AJAK|" + inviterId + "|" + friendId).slice(0, 5).toUpperCase(); }
+    var progress = { unlocked:1, stars:{}, difficulty:"MEDIUM", sound:true, babSeen:{}, bonusSun:0, upgrades:{}, talkSeen:{}, diamond:0, premium:{}, usedCodes:[], playerId:"", refClaimed:false, refFrom:"", thanksUsed:[], starterUsed:false, skinOwned:{}, skinActive:"", dailyDate:"" };
     function adoptSave(sv, maxLv){
       if(!sv || typeof sv !== "object") return;
       if(sv.unlocked) progress.unlocked = Math.min(TOTAL_LEVELS, Math.max(1, sv.unlocked|0));
@@ -739,6 +827,17 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       if(typeof sv.sound === "boolean") progress.sound = sv.sound;
       if(sv.babSeen) for(var bk in sv.babSeen){ var bn = parseInt(bk,10); if(bn >= 1 && bn <= 10 && sv.babSeen[bk]) progress.babSeen[bn] = true; }
       if(typeof sv.bonusSun === "number" && isFinite(sv.bonusSun)) progress.bonusSun = Math.max(0, sv.bonusSun|0);
+      if(typeof sv.diamond === "number" && isFinite(sv.diamond)) progress.diamond = Math.max(0, sv.diamond|0);
+      if(sv.premium) for(var pk in sv.premium){ if(PREMIUM[pk] && sv.premium[pk]) progress.premium[pk] = true; }
+      if(sv.usedCodes && sv.usedCodes.length) for(var ui = 0; ui < sv.usedCodes.length && progress.usedCodes.length < 600; ui++){ if(typeof sv.usedCodes[ui] === "string") progress.usedCodes.push(sv.usedCodes[ui]); }
+      if(typeof sv.playerId === "string" && sv.playerId) progress.playerId = sv.playerId;
+      if(sv.refClaimed) progress.refClaimed = true;
+      if(typeof sv.refFrom === "string") progress.refFrom = sv.refFrom;
+      if(sv.thanksUsed && sv.thanksUsed.length) for(var ti = 0; ti < sv.thanksUsed.length && progress.thanksUsed.length < 30; ti++){ if(typeof sv.thanksUsed[ti] === "string") progress.thanksUsed.push(sv.thanksUsed[ti]); }
+      if(sv.starterUsed) progress.starterUsed = true;
+      if(sv.skinOwned) for(var sk in sv.skinOwned){ if(SKINS[sk] && sv.skinOwned[sk]) progress.skinOwned[sk] = true; }
+      if(typeof sv.skinActive === "string" && SKINS[sv.skinActive]) progress.skinActive = sv.skinActive;
+      if(typeof sv.dailyDate === "string") progress.dailyDate = sv.dailyDate;
       if(sv.upgrades) for(var uk in sv.upgrades){ if(PLANTS[uk]) progress.upgrades[uk] = Math.min(3, Math.max(0, sv.upgrades[uk]|0)); }
       if(sv.talkSeen){ if(sv.talkSeen.opening) progress.talkSeen.opening = true; if(sv.talkSeen.l4) progress.talkSeen.l4 = true; if(sv.talkSeen.openingVoiced) progress.talkSeen.openingVoiced = true; }
     }
@@ -751,6 +850,22 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       }
     }catch(e){}
     function saveProgress(){ try{ progress.difficulty = difficulty; progress.sound = soundOn; localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); }catch(e){} }
+    /* ID pemain untuk Ajak Teman — dibuat sekali, tersimpan di objek progres yang sama */
+    if(!progress.playerId){
+      var _pa = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", _pi = "";
+      for(var _i = 0; _i < 8; _i++) _pi += _pa[Math.floor(Math.random() * _pa.length)];
+      progress.playerId = _pi; saveProgress();
+    }
+    /* Kedatangan lewat tautan ajakan (?ref=KODE): tamu langsung +15 Diamond, sekali per perangkat */
+    try{
+      var _ref = new URLSearchParams(location.search).get("ref");
+      if(_ref){
+        _ref = _ref.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if(_ref.length === 8 && _ref !== progress.playerId && !progress.refClaimed){
+          progress.refClaimed = true; progress.refFrom = _ref; progress.diamond += 15; saveProgress();
+        }
+      }
+    }catch(e){}
     function starsFor(lv){ return progress.stars[lv] || 0; }
     function isUnlocked(lv){ return lv <= progress.unlocked; }
     function isCompleted(lv){ return starsFor(lv) > 0; }
@@ -776,6 +891,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     function ubiDamage(){ return Math.round(1000 * UPG_BOOM_MUL[upgTier("ubi")]); }
     function meledakDamage(){ return Math.round(1500 * UPG_MELEDAK_MUL[upgTier("cabai-meledak")]); }
     var lastBonusEarned = 0;
+    var lastDiamondEarned = 0;
+    var curDaily = false, dailyJustWon = false;
     function buyUpgrade(k){
       var tier = upgTier(k);
       if(tier >= 3) return false;
@@ -1677,9 +1794,15 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       var p = PLANTS[k];
       var b = document.createElement("button");
       b.className = "card"; b.type = "button";
-      b.setAttribute("aria-label", p.nama + ", biaya dasar " + p.biaya + " sinar, terbuka sejak Level 1");
+      b.setAttribute("aria-label", p.nama + ", biaya dasar " + p.biaya + " sinar" + (PREMIUM[k] ? ", tanaman premium " + PREMIUM[k] + " diamond" : ", terbuka sejak Level 1"));
       b.innerHTML = '<img src="'+p.img+'" alt="" /><span class="nm">'+p.nama+'</span><span class="cost">'+sunSVG()+p.biaya+'</span><span class="upg"></span><div class="cd" style="height:0%"></div><div class="lock" style="display:none">Terkunci<br/>Level '+p.buka+'</div>';
-      b.addEventListener("click", function(){ selectCard(k); });
+      b.addEventListener("click", function(){
+        if(isPremium(k) && !premiumOwned(k)){
+          if(state === "playing") showBanner("💎 Tanaman Premium", p.nama + " dikunci Diamond — beli di Toko 💎 lewat peta.", 2400);
+          return;
+        }
+        selectCard(k);
+      });
       cardsEl.appendChild(b); cardEls[k] = b;
     });
     var shovelBtn = document.createElement("button");
@@ -1689,8 +1812,10 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     shovelBtn.addEventListener("click", function(){ selectCard("sekop"); });
     cardsEl.appendChild(shovelBtn); cardEls["sekop"] = shovelBtn;
 
-    function plantUnlocked(k){   /* SEMUA tanaman terbuka sejak Level 1 di semua mode — syaratnya hanya Sinar cukup */
-      return currentLevel >= PLANTS[k].buka;
+    function isPremium(k){ return !!PREMIUM[k]; }
+    function premiumOwned(k){ return !PREMIUM[k] || !!progress.premium[k]; }
+    function plantUnlocked(k){   /* tanaman dasar terbuka sejak Level 1; tanaman PREMIUM harus dibeli pakai Diamond di Toko */
+      return currentLevel >= PLANTS[k].buka && premiumOwned(k);
     }
     function selectCard(k){
       if(state !== "playing") return;
@@ -1707,7 +1832,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         var locked = !plantUnlocked(k);
         var lockEl = el.querySelector(".lock");
         lockEl.style.display = locked ? "flex" : "none";
-        if(locked) lockEl.innerHTML = "Terkunci<br/>Level " + p.buka;
+        if(locked) lockEl.innerHTML = (isPremium(k) && !premiumOwned(k)) ? "💎 PREMIUM<br/>💎 " + PREMIUM[k] : "Terkunci<br/>Level " + p.buka;
         var cdFrac = p.cd > 0 ? Math.max(0, cooldowns[k]) / p.cd : 0;
         el.querySelector(".cd").style.height = (cdFrac*100) + "%";
         el.classList.toggle("selected", selected === k);
@@ -1808,6 +1933,12 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         jumped:false, jumpT:0, jumpDur:1.1, cracked:false, crushed:false,
         acidT:0, blinkT: 3 + Math.random()*3, staticT: 5 + Math.random()*3, emergeT: 0
       });
+      /* Event musiman: sebagian Kaleng berubah jadi edisi khusus event (HP +50%) */
+      var evNow = activeEvent();
+      if(evNow && type === "kaleng" && Math.random() < 0.18){
+        var ee = enemies[enemies.length - 1];
+        ee.event = evNow.id; ee.hp = Math.round(ee.hp * 1.5); ee.maxHp = ee.hp;
+      }
       if(type === "raja") bossSting();   /* sting disonan + hening 0,8 dtk + denyut tercepat */
     }
 
@@ -2416,7 +2547,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         btnAgain.textContent = "Main Lagi";
         var eb = document.getElementById("endBonus");
         eb.style.display = "";
-        eb.textContent = "☀ +" + lastBonusEarned + " Bonus Matahari! (Saldo: " + progress.bonusSun + ")" + (upgradesUnlocked() ? " — pakai untuk Upgrade Tanaman di peta." : "");
+        eb.textContent = "☀ +" + lastBonusEarned + " Bonus Matahari! (Saldo: " + progress.bonusSun + ")" + (upgradesUnlocked() ? " — pakai untuk Upgrade Tanaman di peta." : "") + (lastDiamondEarned > 0 ? " 💎 +" + lastDiamondEarned + " Diamond! (Saldo: " + progress.diamond + ") — belanjakan di Toko 💎 pada peta." : "") + (dailyJustWon ? " 🗓️ Tantangan Harian TUNTAS — bonus +8 💎 sudah termasuk!" : "");
         sWin();
         if(!isFinal) showBlessChoices(); else document.getElementById("blessWrap").style.display = "none";
       } else {
@@ -2437,6 +2568,12 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       var remain = sweepers.filter(function(s){ return s.state === "ready"; }).length;
       if(wonGame){
         var n = remain >= 5 ? 3 : (remain >= 3 ? 2 : 1);
+        var prevStars = starsFor(currentLevel);
+        lastDiamondEarned = prevStars === 0 ? (5 + 2 * n) : 2 * Math.max(0, n - prevStars);   /* Diamond: selesai pertama 5 + 2/bintang; ulangan hanya bintang baru */
+        if(activeEvent()) lastDiamondEarned += 2;   /* bonus event musiman yang sedang aktif */
+        dailyJustWon = false;
+        if(curDaily && progress.dailyDate !== todayStr()){ lastDiamondEarned += 8; progress.dailyDate = todayStr(); dailyJustWon = true; }   /* Tantangan Harian: +8, sekali sehari */
+        progress.diamond += lastDiamondEarned;
         if(n > starsFor(currentLevel)) progress.stars[currentLevel] = n;
         if(currentLevel < TOTAL_LEVELS) progress.unlocked = Math.max(progress.unlocked, currentLevel + 1);
         lastBonusEarned = bonusForWin(n);   /* +10 per kemenangan + 5 per bintang (bintang 3 = +25) */
@@ -2547,7 +2684,58 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       ctx.moveTo(x + 3*s, baseY - 33*s); ctx.lineTo(x + 6*s, baseY - 44*s);
       ctx.stroke();
     }
+    /* Tekstur alami per petak — bintik organik acak-tetap (deterministik per
+       petak & lokasi) + tanda khas daerah. Menggantikan pola catur dua nada. */
+    function cellRand(a, b){ var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
+    function drawCellTexture(loc, x, y, r, c, over, li){
+      var base = li * 1000 + r * 97 + c * 13, k = over ? 0.55 : 1, i;
+      for(i = 0; i < 3; i++){
+        var rx = x + 12 + cellRand(base, i * 3 + 1) * (CW - 24);
+        var ry = y + 10 + cellRand(base, i * 3 + 2) * (CH - 20);
+        var rr = 6 + cellRand(base, i * 3 + 3) * 15;
+        ctx.fillStyle = i % 2 ? "rgba(0,0,0," + (0.05 * k) + ")" : "rgba(255,255,255," + (0.04 * k) + ")";
+        ctx.beginPath(); ctx.ellipse(rx, ry, rr, rr * 0.55, cellRand(base, i + 7) * 3, 0, 6.283); ctx.fill();
+      }
+      var d = loc.decor, sx = x + 8 + cellRand(base, 21) * (CW - 16), sy = y + 8 + cellRand(base, 22) * (CH - 16);
+      ctx.save();
+      if(d === "tree" || d === "tomb" || d === "pine"){
+        ctx.strokeStyle = "rgba(190,255,170," + (0.13 * k) + ")"; ctx.lineWidth = 1.4;
+        for(var g = 0; g < 3; g++){ var gx = sx + g * 5 - 5; ctx.beginPath(); ctx.moveTo(gx, sy + 6); ctx.quadraticCurveTo(gx + 1, sy, gx + 3 + cellRand(base, 30 + g) * 3, sy - 4 - cellRand(base, 40 + g) * 4); ctx.stroke(); }
+      } else if(d === "swamp"){
+        ctx.fillStyle = "rgba(160,230,90," + (0.10 * k) + ")";
+        ctx.beginPath(); ctx.ellipse(sx, sy, 13, 5, 0, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = "rgba(200,255,150," + (0.20 * k) + ")"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(sx + 4, sy - 2, 2.4, 0, 6.283); ctx.stroke();
+      } else if(d === "city"){
+        ctx.strokeStyle = "rgba(0,0,0," + (0.22 * k) + ")"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 9, sy + 5); ctx.lineTo(sx + 13, sy + 12); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255," + (0.06 * k) + ")"; ctx.fillRect(sx - 8, sy + 8, 4, 3);
+      } else if(d === "beach"){
+        ctx.fillStyle = "rgba(255,250,230," + (0.13 * k) + ")";
+        ctx.beginPath(); ctx.ellipse(sx, sy, 4.5, 3, 0.6, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(sx + 12, sy + 7, 3, 2, -0.4, 0, 6.283); ctx.fill();
+      } else if(d === "bone"){
+        ctx.fillStyle = "rgba(240,230,200," + (0.14 * k) + ")";
+        ctx.fillRect(sx, sy, 9, 3); ctx.fillRect(sx - 2, sy - 1.5, 4, 4); ctx.fillRect(sx + 7, sy - 1.5, 4, 4);
+      } else if(d === "volcano"){
+        if(cellRand(base, 51) < 0.4){
+          ctx.strokeStyle = "rgba(255,110,30," + (0.30 * k) + ")"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 8, sy + 6); ctx.lineTo(sx + 15, sy + 5); ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(0,0,0," + (0.10 * k) + ")"; ctx.fillRect(sx + 3, sy + 10, 5, 3);
+      } else if(d === "ice"){
+        ctx.strokeStyle = "rgba(220,245,255," + (0.28 * k) + ")"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx - 4, sy); ctx.lineTo(sx + 4, sy); ctx.moveTo(sx, sy - 4); ctx.lineTo(sx, sy + 4); ctx.stroke();
+        ctx.strokeStyle = "rgba(180,225,250," + (0.14 * k) + ")";
+        ctx.beginPath(); ctx.moveTo(sx + 8, sy + 8); ctx.lineTo(sx + 15, sy + 13); ctx.stroke();
+      } else if(d === "ghost"){
+        ctx.fillStyle = "rgba(190,160,255," + (0.08 * k) + ")";
+        ctx.beginPath(); ctx.ellipse(sx, sy, 8, 11, 0, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
     function drawBackdrop(loc){
+      var locIdxNow = LOCATIONS.indexOf(loc);
       /* Lokasi bergambar: lukisan latar memenuhi arena, grid 5×9 digambar DI ATASnya
          dengan isian petak semi-transparan gelap + garis samar agar posisi tetap terbaca */
       var bgImg = IMGS["bg_" + levelDef().locIdx];
@@ -2560,13 +2748,16 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
           ctx.fillStyle = bg2; ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = "rgba(160,10,10,.10)"; ctx.fillRect(0, 0, W, H);
         }
-        for(var rb=0; rb<ROWS; rb++) for(var cb=0; cb<COLS; cb++){
-          ctx.fillStyle = (rb+cb)%2 === 0 ? "rgba(6,12,8,.30)" : "rgba(6,12,8,.43)";
-          ctx.fillRect(MARGIN + cb*CW, rb*CH, CW, CH);
+        /* Selimut gelap rata + naungan lajur lembut + tekstur organik per petak
+           (BUKAN pola catur) — posisi petak tetap terbaca dari garis lajur samar */
+        ctx.fillStyle = "rgba(6,12,8,.36)"; ctx.fillRect(MARGIN, 0, W - MARGIN, H);
+        for(var rb=0; rb<ROWS; rb++){
+          ctx.fillStyle = rb % 2 === 0 ? "rgba(255,255,255,.045)" : "rgba(0,0,0,.05)";
+          ctx.fillRect(MARGIN, rb*CH, W - MARGIN, CH);
+          for(var cb=0; cb<COLS; cb++) drawCellTexture(loc, MARGIN + cb*CW, rb*CH, rb, cb, true, locIdxNow);
         }
-        ctx.strokeStyle = "rgba(215,255,220,.10)"; ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(215,255,220,.07)"; ctx.lineWidth = 1;
         ctx.beginPath();
-        for(var gx=0; gx<=COLS; gx++){ ctx.moveTo(MARGIN + gx*CW + .5, 0); ctx.lineTo(MARGIN + gx*CW + .5, H); }
         for(var gy=0; gy<=ROWS; gy++){ ctx.moveTo(MARGIN, gy*CH + .5); ctx.lineTo(W, gy*CH + .5); }
         ctx.stroke();
       } else {
@@ -2592,11 +2783,20 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
       ctx.beginPath(); ctx.moveTo(0, 64);
       for(var sx2=0; sx2<=12; sx2++){ ctx.lineTo(sx2*80, 64 - ((sx2*53)%26) - 10); }
       ctx.lineTo(W, 64); ctx.closePath(); ctx.fill(); ctx.restore();
-      /* Petak tanah dua nada gelap khas lokasi */
-      for(var r=0;r<ROWS;r++) for(var c=0;c<COLS;c++){
-        ctx.fillStyle = (r+c)%2 === 0 ? loc.ground[0] : loc.ground[1];
-        ctx.fillRect(MARGIN + c*CW, r*CH, CW, CH);
+      /* Tanah organik khas lokasi: gradasi menyatu + naungan lajur lembut +
+         tekstur alami per daerah (BUKAN pola catur dua nada) */
+      var gg = ctx.createLinearGradient(0, 0, 0, H);
+      gg.addColorStop(0, loc.ground[0]); gg.addColorStop(1, loc.ground[1]);
+      ctx.fillStyle = gg; ctx.fillRect(MARGIN, 0, W - MARGIN, H);
+      for(var r=0;r<ROWS;r++){
+        ctx.fillStyle = r % 2 === 0 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.06)";
+        ctx.fillRect(MARGIN, r*CH, W - MARGIN, CH);
+        for(var c=0;c<COLS;c++) drawCellTexture(loc, MARGIN + c*CW, r*CH, r, c, false, locIdxNow);
       }
+      ctx.strokeStyle = "rgba(0,0,0,.16)"; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for(var gy2=0; gy2<=ROWS; gy2++){ ctx.moveTo(MARGIN, gy2*CH + .5); ctx.lineTo(W, gy2*CH + .5); }
+      ctx.stroke();
       /* Siluet dekor di tepi atas */
       ctx.save(); ctx.strokeStyle = "rgba(6,4,10,.78)"; ctx.fillStyle = "rgba(6,4,10,.78)"; ctx.lineWidth = 5; ctx.lineCap = "round";
       var d = loc.decor, i, x;
@@ -2850,6 +3050,12 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         var ph = r2*9+c2;
         ctx.save(); ctx.fillStyle = "rgba(0,0,0,.32)";
         ctx.beginPath(); ctx.ellipse(cx, cyy + CH*0.4, CW*0.34, CH*0.09, 0, 0, 6.283); ctx.fill(); ctx.restore();
+        var skd = skinDef();   /* Skin edisi khusus: aura + ikon kosmetik, statistik TIDAK berubah */
+        if(skd){
+          ctx.save(); ctx.globalAlpha = 0.30 + 0.10 * Math.sin(gameTime * 3 + ph);
+          ctx.fillStyle = skd.color; ctx.beginPath(); ctx.ellipse(cx, cyy + CH*0.4, CW*0.45, CH*0.13, 0, 0, 6.283); ctx.fill(); ctx.restore();
+          ctx.save(); ctx.font = "15px sans-serif"; ctx.textAlign = "center"; ctx.fillText(skd.ikon, cx + CW*0.31, cyy - CH*0.33 + Math.sin(gameTime * 2.4 + ph) * 2); ctx.restore();
+        }
         if((p.type === "surya" || p.type === "jumbo") && p.lastSun - gameTime < 1.6){
           ctx.save(); ctx.globalAlpha = 0.22 + 0.14*Math.sin(gameTime*9);
           ctx.beginPath(); ctx.arc(cx, cyy, CW*0.55, 0, 6.283); ctx.fillStyle = "#ffd60a"; ctx.fill(); ctx.restore();
@@ -2927,7 +3133,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         ctx.restore();
       });
       /* Monster — figur berlapis berkaki & berlengan */
-      enemies.forEach(function(e){ drawMonster(e); });
+      enemies.forEach(function(e){ drawMonster(e); if(e.event){ ctx.save(); ctx.font = "17px sans-serif"; ctx.textAlign = "center"; ctx.fillText("☂", e.x + e.w / 2, e.row * CH + 15 + Math.sin(gameTime * 3 + e.phase) * 2); ctx.restore(); } });
       /* Isyarat mikro penyergapan: tanah bergetar & menyembur, statis TV, siluet jatuh */
       ambushFx.forEach(function(fx){
         var ccx = MARGIN + fx.col*CW + CW/2, cty = fx.row*CH;
@@ -3203,12 +3409,20 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
           var newMons = Object.keys(MONSTER_UNLOCK).filter(function(t){ return MONSTER_UNLOCK[t] === n; }).map(function(t){ return MONSTERS[t].nama; });
           var meta2 = newMons.length ? "Musuh baru: " + newMons.join(" + ") : loc.rule.short;
           b.innerHTML = '<span class="lv-num">Level ' + n + (boss ? " • 👑 BOS" : "") + (unlocked ? "" : " 🔒") + '</span><span class="lv-name">' + loc.nama + '</span><span class="lv-meta"><span>' + wavesCount(n) + ' gelombang · 3 bagian</span><span>' + meta2 + '</span></span><span class="lv-stars">' + (unlocked ? starStr(starsFor(n)) : "☆☆☆") + '</span>';
-          if(unlocked) b.addEventListener("click", function(){ startGame(n); });
+          if(unlocked) b.addEventListener("click", function(){ curDaily = false; startGame(n); });
           gridEl.appendChild(b);
         })(n);
       }
       /* Jalur perjalanan berliku (ular) + label bab + penanda posisi Raka */
       document.getElementById("babLabel").textContent = "Bab " + (mapPage+1) + " — " + BABS[mapPage].nama + " · Peta Perjalanan Raka — ketuk level untuk bermain:";
+      /* Tema halaman peta mengikuti daerah bab ini: langit, tanah & warna bulan lokasi */
+      var pageLoc = LOCATIONS[mapPage];
+      var mapWrapEl = document.querySelector(".map-wrap");
+      if(mapWrapEl){
+        mapWrapEl.style.background = "linear-gradient(180deg," + pageLoc.sky[0] + " 0%," + pageLoc.sky[1] + " 55%," + pageLoc.ground[1] + " 100%)";
+        mapWrapEl.style.borderColor = pageLoc.moon;
+      }
+      document.getElementById("babLabel").style.color = pageLoc.moon;
       var jpts = [];
       mapPts = [];
       for(var ji=0; ji<10; ji++){
@@ -3216,7 +3430,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         jpts.push([89.2 + jcol * 184.4, jrow === 0 ? 40 : 126]);
         mapPts.push({ x: 89.2 + jcol * 184.4, y: jrow === 0 ? 40 : 126, lv: first + ji });
       }
-      var jsvg = '<path d="M ' + jpts.map(function(pt){ return pt[0].toFixed(1) + " " + pt[1]; }).join(" L ") + '" fill="none" stroke="rgba(255,220,130,.5)" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>';
+      var jsvg = '<path d="M ' + jpts.map(function(pt){ return pt[0].toFixed(1) + " " + pt[1]; }).join(" L ") + '" fill="none" stroke="' + pageLoc.moon + '" stroke-opacity=".55" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>';
       jpts.forEach(function(pt, ji2){
         jsvg += '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1] + '" r="4.5" fill="' + (isUnlocked(first + ji2) ? "#ffd60a" : "rgba(255,255,255,.35)") + '" stroke="rgba(20,8,26,.8)" stroke-width="1.5"/>';
       });
@@ -3230,7 +3444,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         marker.style.top = (mrow === 0 ? 40 : 126) + "px";
         marker.style.transform = "";
       } else marker.style.display = "none";
-      updateBonusUI();
+      updateBonusUI(); updateDailyUI(); updateEventUI();
       document.getElementById("pageInfo").textContent = "Halaman " + (mapPage+1) + "/" + totalPages;
       document.getElementById("btnPagePrev").disabled = mapPage <= 0;
       document.getElementById("btnPageNext").disabled = mapPage >= totalPages - 1;
@@ -3241,7 +3455,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     document.getElementById("btnPagePrev").addEventListener("click", function(){ if(mapPage > 0){ mapPage--; renderMap(); } });
     document.getElementById("btnPageNext").addEventListener("click", function(){ if(mapPage < Math.ceil(TOTAL_LEVELS/LEVELS_PER_PAGE)-1){ mapPage++; renderMap(); } });
     function goToMap(){
-      state = "menu"; selected = null; cine = null; journey = null; talk = null;
+      state = "menu"; selected = null; cine = null; journey = null; talk = null; curDaily = false;
       stopMusic(); paintPlayBtn(); paintDiff();
       mapPage = Math.floor((progress.unlocked - 1) / LEVELS_PER_PAGE);
       document.getElementById("endScreen").classList.add("hidden");
@@ -3330,6 +3544,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     function updateBonusUI(){
       var v = document.getElementById("bonusSunVal");
       if(v) v.textContent = progress.bonusSun;
+      var dv = document.getElementById("diamondVal");
+      if(dv) dv.textContent = progress.diamond;
       var b = document.getElementById("btnUpgrade");
       if(b){
         var un = upgradesUnlocked();
@@ -3369,7 +3585,8 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
         var card = document.createElement("div");
         card.className = "upg-card";
         var buyHtml;
-        if(t >= 3) buyHtml = '<button type="button" class="upg-buy max" disabled>MAKS ✓</button>';
+        if(isPremium(k) && !premiumOwned(k)) buyHtml = '<button type="button" class="upg-buy" disabled>💎 Premium · di Toko</button>';
+        else if(t >= 3) buyHtml = '<button type="button" class="upg-buy max" disabled>MAKS ✓</button>';
         else {
           var cost = UPG_COSTS[t], afford = progress.bonusSun >= cost;
           buyHtml = '<button type="button" class="upg-buy" data-upg="' + k + '"' + (afford ? "" : " disabled") + '>⬆ ☀' + cost + '</button>';
@@ -3405,6 +3622,184 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     document.getElementById("btnUpgrade").addEventListener("click", openUpgrades);
     document.getElementById("btnUpgClose").addEventListener("click", function(){
       document.getElementById("upgradeScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+      renderMap();
+    });
+    /* ================= TOKO DIAMOND & TOP UP KODE REDEEM ================= */
+    var TOPUP_PACKAGES = [
+      { dia:50,  rp:"Rp5.000" },
+      { dia:120, rp:"Rp10.000" },
+      { dia:300, rp:"Rp20.000" }
+    ];
+    function inviteLink(){
+      var base = (location.protocol.indexOf("http") === 0) ? (location.origin + location.pathname) : "https://taman-ajaib.vercel.app/";
+      return base + "?ref=" + progress.playerId;
+    }
+    function renderShop(){
+      document.getElementById("shopDiaVal").textContent = progress.diamond;
+      var list = document.getElementById("shopList"); list.innerHTML = "";
+      PLANT_ORDER.forEach(function(k){
+        if(!isPremium(k)) return;
+        var owned = premiumOwned(k);
+        var card = document.createElement("div"); card.className = "upg-card";
+        var buyHtml = owned ? '<button type="button" class="upg-buy max" disabled>DIMILIKI ✓</button>'
+          : '<button type="button" class="upg-buy" data-buy="' + k + '"' + (progress.diamond >= PREMIUM[k] ? "" : " disabled") + '>💎 ' + PREMIUM[k] + '</button>';
+        card.innerHTML = '<img src="' + PLANTS[k].img + '" alt="" /><div class="upg-info"><b>' + PLANTS[k].nama + ' 💎</b><span class="upg-stat">' + upgStatText(k) + '</span><span class="upg-next">' + (owned ? "Sudah dimiliki — bisa dipakai di semua level." : "Tanaman premium: beli sekali, milik selamanya.") + '</span></div>' + buyHtml;
+        list.appendChild(card);
+      });
+      var tl = document.getElementById("topupList"); tl.innerHTML = "";
+      TOPUP_PACKAGES.forEach(function(p){
+        var card = document.createElement("div"); card.className = "upg-card";
+        card.innerHTML = '<div class="upg-info"><b>💎 ' + p.dia + ' Diamond</b><span class="upg-stat">Harga ' + p.rp + ' — beli kode resminya di toko Lynk.id kami</span><span class="upg-next">Satu kode = satu kali tukar di perangkat ini, langsung masuk saldo.</span></div>';
+        tl.appendChild(card);
+      });
+      var btns = list.querySelectorAll("[data-buy]");
+      for(var i = 0; i < btns.length; i++){
+        btns[i].addEventListener("click", function(){
+          var k = this.getAttribute("data-buy");
+          if(progress.diamond < PREMIUM[k] || premiumOwned(k)) return;
+          progress.diamond -= PREMIUM[k]; progress.premium[k] = true;
+          saveProgress(); sSun();
+          document.getElementById("shopMsg").textContent = PLANTS[k].nama + " sekarang milikmu! Langsung bisa dipakai di level mana pun.";
+          renderShop(); updateBonusUI(); refreshCards();
+        });
+      }
+      /* Paket Pemula — bundel khusus pemain baru, sekali per pemain (kode PKM Lynk.id) */
+      var sb = document.getElementById("starterBox"); sb.innerHTML = "";
+      var scard = document.createElement("div"); scard.className = "upg-card";
+      if(progress.starterUsed){
+        scard.innerHTML = '<div class="upg-info"><b>🎁 Paket Pemula</b><span class="upg-stat">Sudah pernah kamu ambil — paket ini hanya sekali per pemain. Terima kasih sudah bermain!</span></div>';
+      } else {
+        scard.innerHTML = '<div class="upg-info"><b>🎁 Paket Pemula — Rp10.000</b><span class="upg-stat">Isi bundel: Cabai Meledak + Cabai Es + Polong Ganda (3 tanaman premium sekaligus) + 25 💎</span><span class="upg-next">Beli kode "Paket Pemula" di toko Lynk.id kami, lalu tukarkan kodenya (awalan PKM) di kolom redeem di atas. Penawaran ini hanya ada di dalam game.</span></div>';
+      }
+      sb.appendChild(scard);
+      /* Skin edisi khusus */
+      var sl = document.getElementById("skinList"); sl.innerHTML = "";
+      var evA = activeEvent();
+      Object.keys(SKINS).forEach(function(sk){
+        var def = SKINS[sk], owned = !!progress.skinOwned[sk], active = progress.skinActive === sk;
+        var blocked = def.eventOnly && !evA && !owned;
+        var card = document.createElement("div"); card.className = "upg-card";
+        var btn;
+        if(active) btn = '<button type="button" class="upg-buy max" data-skin-off="1">DIPAKAI ✓ · Lepas</button>';
+        else if(owned) btn = '<button type="button" class="upg-buy" data-skin-use="' + sk + '">Pakai</button>';
+        else if(blocked) btn = '<button type="button" class="upg-buy" disabled>Hanya saat event</button>';
+        else btn = '<button type="button" class="upg-buy" data-skin-buy="' + sk + '"' + (progress.diamond >= def.harga ? "" : " disabled") + '>💎 ' + def.harga + '</button>';
+        card.innerHTML = '<div class="upg-info"><b>' + def.ikon + ' ' + def.nama + (def.eventOnly ? ' · EDISI EVENT' : '') + '</b><span class="upg-stat">Aura warna ' + def.color + ' + ikon ' + def.ikon + ' di semua tanamanmu.</span><span class="upg-next">Kosmetik murni — kekuatan tanaman tidak berubah.</span></div>' + btn;
+        sl.appendChild(card);
+      });
+      var sbtns = sl.querySelectorAll("[data-skin-buy],[data-skin-use],[data-skin-off]");
+      for(var j = 0; j < sbtns.length; j++){
+        sbtns[j].addEventListener("click", function(){
+          var bk = this.getAttribute("data-skin-buy"), uk = this.getAttribute("data-skin-use");
+          if(bk){
+            if(progress.diamond < SKINS[bk].harga) return;
+            progress.diamond -= SKINS[bk].harga; progress.skinOwned[bk] = true; progress.skinActive = bk;
+            document.getElementById("shopMsg").textContent = SKINS[bk].nama + " dibeli dan langsung dipakai. Lihat auranya di arena!";
+          } else if(uk){ progress.skinActive = uk; document.getElementById("shopMsg").textContent = SKINS[uk].nama + " dipakai."; }
+          else { progress.skinActive = ""; document.getElementById("shopMsg").textContent = "Skin dilepas — tanaman tampil polos lagi."; }
+          saveProgress(); sSun(); renderShop(); updateBonusUI();
+        });
+      }
+      /* Ajak Teman */
+      document.getElementById("myInviteCode").textContent = progress.playerId;
+      document.getElementById("myInviteLink").textContent = inviteLink();
+      var ti = document.getElementById("thanksInfo");
+      if(progress.refClaimed && progress.refFrom){
+        ti.innerHTML = "Kamu tiba lewat ajakan teman (kode " + progress.refFrom + ") dan sudah menerima +15 💎. Sebagai balasannya, berikan <b>Kode Terima Kasih</b> ini ke temanmu agar ia dapat +10 💎: <b>" + makeThanksCode(progress.refFrom, progress.playerId) + "</b>";
+      } else {
+        ti.textContent = "Sudah mengajak " + progress.thanksUsed.length + " teman (masing-masing +10 💎 untukmu).";
+      }
+    }
+    function openShop(){
+      document.getElementById("shopMsg").textContent = "";
+      renderShop();
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("shopScreen").classList.remove("hidden");
+    }
+    function normalizeCode(raw){
+      var t = (raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      var pre = (t.indexOf("TA300") === 0 || t.indexOf("TA120") === 0) ? 5 : (t.indexOf("TA50") === 0 ? 4 : (t.indexOf("PKM") === 0 ? 3 : 0));
+      if(!pre || t.length !== pre + 12) return null;
+      var rest = t.slice(pre);
+      return t.slice(0, pre) + "-" + rest.slice(0, 4) + "-" + rest.slice(4, 8) + "-" + rest.slice(8, 12);
+    }
+    function redeemCode(){
+      var inp = document.getElementById("redeemInput");
+      var msg = document.getElementById("shopMsg");
+      var code = normalizeCode(inp.value);
+      if(!code){ msg.textContent = "Format kode belum pas — contoh: TA50-XXXX-XXXX-XXXX."; return; }
+      var h = diaHash(code);
+      if(progress.usedCodes.indexOf(h) >= 0){ msg.textContent = "Kode ini sudah pernah ditukarkan di perangkat ini."; return; }
+      var bundle = DIA_BUNDLES[h];
+      if(bundle){
+        if(progress.starterUsed){ msg.textContent = "🎁 Paket Pemula hanya boleh diambil SEKALI per pemain — kode ini tidak terpakai, jangan dibagikan ke orang lain ya."; return; }
+        progress.usedCodes.push(h);
+        progress.starterUsed = true;
+        bundle.plants.forEach(function(k){ progress.premium[k] = true; });
+        progress.diamond += bundle.dia;
+        saveProgress(); sSun(); inp.value = "";
+        msg.textContent = "🎁 Paket Pemula terbuka! Cabai Meledak + Cabai Es + Polong Ganda jadi milikmu, plus +" + bundle.dia + " 💎. Selamat bermain!";
+        renderShop(); updateBonusUI(); refreshCards();
+        return;
+      }
+      var amt = DIA_CODES[h];
+      if(!amt){ msg.textContent = "Kode tidak dikenal — periksa lagi ejaan kodenya. Bila kode resmi dari Lynk.id tetap gagal, hubungi penjual."; return; }
+      progress.usedCodes.push(h); progress.diamond += amt;
+      saveProgress(); sSun(); inp.value = "";
+      msg.textContent = "Berhasil! +" + amt + " 💎 masuk ke saldo. Selamat berburu tanaman premium!";
+      renderShop(); updateBonusUI();
+    }
+    /* ================= UI TANTANGAN HARIAN & EVENT ================= */
+    function updateDailyUI(){
+      var t = document.getElementById("dailyText"), b = document.getElementById("btnDaily");
+      if(!t || !b) return;
+      var lv = dailyLevelToday(), done = progress.dailyDate === todayStr();
+      t.textContent = "🗓️ Tantangan Harian: Level " + lv + " — " + locName(lv) + (done ? " — TUNTAS hari ini ✓ (+8 💎 sudah diklaim). Tantangan baru besok!" : " — menangkan level ini untuk bonus +8 💎 (sekali sehari).");
+      b.disabled = done;
+      b.textContent = done ? "Selesai ✓" : "Main Tantangan ▶";
+    }
+    function updateEventUI(){
+      var bar = document.getElementById("eventBar");
+      if(!bar) return;
+      var ev = activeEvent();
+      if(ev){ bar.style.display = ""; bar.textContent = ev.ikon + " EVENT: " + ev.nama + " (s/d " + ev.untilText + ") — " + ev.desc; }
+      else bar.style.display = "none";
+    }
+    document.getElementById("btnDaily").addEventListener("click", function(){
+      if(progress.dailyDate === todayStr()) return;
+      curDaily = true;
+      startGame(dailyLevelToday());
+    });
+    /* ================= AJAK TEMAN: salin / bagikan / klaim kode terima kasih ================= */
+    document.getElementById("btnCopyInvite").addEventListener("click", function(){
+      var link = inviteLink(), msg = document.getElementById("shopMsg");
+      function done(){ msg.textContent = "Tautan ajakan tersalin — kirim ke temanmu!"; }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function(){ window.prompt("Salin tautan ajakanmu:", link); });
+      else window.prompt("Salin tautan ajakanmu:", link);
+    });
+    document.getElementById("btnWaInvite").addEventListener("click", function(){
+      var text = "Main Taman Ajaib vs Monster Sampah bareng aku! 🌻👹 Lewat tautan ini kamu langsung dapat +15 Diamond: " + inviteLink();
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
+    document.getElementById("btnThanks").addEventListener("click", function(){
+      var inp = document.getElementById("thanksInput"), msg = document.getElementById("shopMsg");
+      var m = (inp.value || "").toUpperCase().replace(/\s+/g, "").match(/^AJAK-([A-Z0-9]{8})-([0-9A-F]{5})$/);
+      if(!m){ msg.textContent = "Format Kode Terima Kasih belum pas — contoh: AJAK-XXXXXXXX-XXXXX."; return; }
+      var friendId = m[1];
+      if(friendId === progress.playerId){ msg.textContent = "Itu kode untuk pemain lain — kode terima kasih dibuat dari game teman yang kamu ajak."; return; }
+      if(makeThanksCode(progress.playerId, friendId) !== "AJAK-" + friendId + "-" + m[2]){ msg.textContent = "Kode Terima Kasih tidak cocok dengan kode ajakanmu — pastikan kodenya dari teman yang datang lewat tautanmu."; return; }
+      if(progress.thanksUsed.indexOf(friendId) >= 0){ msg.textContent = "Bonus dari teman ini sudah pernah kamu klaim."; return; }
+      if(progress.thanksUsed.length >= 30){ msg.textContent = "Kuota bonus ajakan sudah penuh (30 teman). Terima kasih sudah menyebarkan game ini!"; return; }
+      progress.thanksUsed.push(friendId); progress.diamond += 10;
+      saveProgress(); sSun(); inp.value = "";
+      msg.textContent = "Berhasil! +10 💎 dari teman yang kamu ajak. Total teman terajak: " + progress.thanksUsed.length + ".";
+      renderShop(); updateBonusUI();
+    });
+    document.getElementById("btnShop").addEventListener("click", openShop);
+    document.getElementById("btnRedeem").addEventListener("click", redeemCode);
+    document.getElementById("btnShopClose").addEventListener("click", function(){
+      document.getElementById("shopScreen").classList.add("hidden");
       document.getElementById("startScreen").classList.remove("hidden");
       renderMap();
     });
@@ -3464,7 +3859,7 @@ canvas{ display:block; width:960px; height:420px; touch-action:manipulation; }
     }
     document.getElementById("btnPlay").addEventListener("click", function(){ startGame(progress.unlocked); });
     document.getElementById("btnAgain").addEventListener("click", function(){ startGame(currentLevel); });
-    document.getElementById("btnNextLevel").addEventListener("click", function(){ if(currentLevel < TOTAL_LEVELS) startJourney(currentLevel, currentLevel + 1); });
+    document.getElementById("btnNextLevel").addEventListener("click", function(){ curDaily = false; if(currentLevel < TOTAL_LEVELS) startJourney(currentLevel, currentLevel + 1); });
     document.getElementById("btnToMap").addEventListener("click", goToMap);
     document.getElementById("btnMapTop").addEventListener("click", function(){ if(state !== "menu") goToMap(); });
     document.getElementById("btnRestart").addEventListener("click", function(){ if(state !== "menu") startGame(currentLevel); });
